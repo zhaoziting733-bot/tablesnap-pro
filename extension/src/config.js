@@ -8,8 +8,8 @@ export const CONFIG = {
   VERSION: "1.0.0",
   FREE_ROW_LIMIT: 50,
   PRICE_LABEL: "$9 one-time",
-  // Replace with your live Creem Checkout Link (e.g., https://www.creem.io/payment/prod_xxxxx)
-  CHECKOUT_URL: "https://www.creem.io/payment/YOUR_CREEM_PRODUCT_ID",
+  // Live Creem Checkout Link for TableSnap Pro — Lifetime License ($9 one-time)
+  CHECKOUT_URL: "https://www.creem.io/product/prod_px1Ztycwrxfk9BCZ1jOuE",
   // Replace with your deployed Cloudflare Worker URL (e.g., https://tablesnap-license.YOUR_SUBDOMAIN.workers.dev)
   LICENSE_API_BASE: "https://tablesnap-license.YOUR_SUBDOMAIN.workers.dev",
   // Re-validate active license against Creem every 7 days
