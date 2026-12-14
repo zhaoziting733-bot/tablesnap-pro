@@ -1,120 +1,97 @@
-# TableSnap Pro — 15 分钟上线收美金操作手册
+# TableSnap Pro — 实时链接出海引流发帖包（零占位符，直接复制发！）
 
-## 1. 先在本地 Chrome 里亲手试一下你的产品（30 秒）
-1. Chrome 地址栏输入 `chrome://extensions`
-2. 右上角打开 **开发者模式（Developer mode）**
-3. 点 **加载已解压的扩展程序（Load unpacked）**，选中目录：
-   `/Users/zhaoziting/.gemini/antigravity/scratch/tablesnap-pro/extension`
-4. 随便打开一个带表格或商品列表的网页（比如 Wikipedia 排行榜、电商搜索页、股票列表），点工具栏里的绿色 **TableSnap Pro** 图标即可实时高亮抓取、清洗并导出！
+- **公开英文官网 + 在线交互 Demo**：https://zhaoziting733-bot.github.io/tablesnap-pro/
+- **9 美元 Gumroad 正式购买页**：https://zhaozit.gumroad.com/l/tablesnap-pro
+- **GitHub 项目页**：https://github.com/zhaoziting733-bot/tablesnap-pro
 
 ---
 
-## 2. 接入 Creem 收全球美金 → 大陆个人支付宝直提（5 分钟）
-1. 注册并登录 [creem.io](https://www.creem.io/)（中国大陆个人可直接绑定支付宝提现，无需注册海外公司）。
-2. 新建一个一次性付费产品：
-   - **Product Name**: `TableSnap Pro — Lifetime License`
-   - **Price**: `9 USD`（One-time payment）
-   - **Enable License Keys**: **打开**（设为单 Key 允许激活 3 台设备，足够用户公司+家用电脑，同时防滥用）。
-3. 复制两个值：
-   - 你的 **Checkout Link**（例如 `https://www.creem.io/payment/prod_xxxx`）
-   - 你的 **Creem API Key**（在 Developers → API Keys 里生成）
+## 阵地 1：Hacker News (`Show HN`) — 程序员/数据分析师转化率最高（打开 https://news.ycombinator.com/submit）
 
----
-
-## 3. 免费部署 Cloudflare Worker 许可证验证服务（2 分钟，0 美元/月）
-Cloudflare Workers 免费版每天 10 万次请求，足够支撑几万付费用户，且能保护你的 Creem API Key 不泄露在插件源码里：
-
-```bash
-cd /Users/zhaoziting/.gemini/antigravity/scratch/tablesnap-pro/worker
-npx wrangler login
-npx wrangler secret put CREEM_API_KEY
-npx wrangler deploy
-```
-
-部署成功后拿到 Worker 地址（例如 `https://tablesnap-license-worker.xxx.workers.dev`），填回两个位置：
-1. `extension/src/config.js` 的 `CHECKOUT_URL` 与 `LICENSE_API_BASE`
-2. `landing/index.html` 里的两个 Creem 购买链接
-然后重新跑一遍打包命令更新上传包：
-```bash
-cd /Users/zhaoziting/.gemini/antigravity/scratch/tablesnap-pro
-python3 tests/build_assets_and_package.py
-```
-
----
-
-## 4. 免费上线官网落地页 + 隐私政策（2 分钟，0 美元/月）
-把 `/Users/zhaoziting/.gemini/antigravity/scratch/tablesnap-pro/landing` 目录直接拖进 **Cloudflare Pages**（或 Vercel / GitHub Pages）即可秒上线，拿到：
-- 官网首页：`https://你的域名/`
-- Chrome 商店必填的隐私政策页：`https://你的域名/privacy.html`
-
----
-
-## 5. 上传 Chrome 应用商店（5 分钟，仅需谷歌开发者一次性 5 美元注册费）
-打开 [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)：
-- **上传安装包**：`dist/tablesnap-pro-v1.0.0.zip`
-- **上传宣传图**：`store-assets/promo-1-hero-1280x800.png`、`store-assets/promo-2-features-1280x800.png`、`store-assets/tile-440x280.png`
-- **英文商店简介（直接复制）**：
+- **title**:
 ```text
-TableSnap Pro detects any HTML table, ARIA data grid, or repeating web list in one click, cleans messy formatting locally in your browser, and exports formula-ready Excel (.xlsx), CSV, Markdown, JSON, or SQL.
-
-100% LOCAL & PRIVATE
-- Uses minimal activeTab permission only when you click the extension icon
-- Zero background scripts, zero tracking, zero data sent to external servers
-
-FREE FEATURES
-- Auto-detect HTML tables, Notion/Airtable ARIA grids & repeating product/directory lists
-- Live green on-page highlighter & real-time keyword search filter
-- Auto-trim whitespace, remove empty rows & deduplicate rows
-- 1-click copy for Excel/Google Sheets (TSV) and Markdown
-- Export UTF-8 CSV up to 50 rows
-
-PRO LIFETIME ($9 one-time, no subscription)
-- Unlimited rows
-- Styled native Excel (.xlsx) export with frozen headers, AutoFilter, auto-fit column widths & real numeric cell typing
-- Multi-Page Append to merge paginated web tables automatically
-- Strip currency symbols ($189.00 -> 189.00) & extract hidden hyperlinks into dedicated URL columns
-- Export structured JSON & SQL INSERT scripts
+Show HN: TableSnap Pro – 37KB local Chrome extension to turn web tables/lists into styled .xlsx
 ```
-- **Chrome 商店权限解释（直接复制防拒审）**：
-  - `activeTab`: *Used solely when the user explicitly clicks the toolbar icon to scan tables/lists in the active tab.*
-  - `scripting`: *Injects the lightweight DOM table extractor on-demand into the active tab only after user click.*
-  - `storage`: *Stores the user's local Pro license activation status.*
-  - `host_permissions (workers.dev)`: *Calls our license verification proxy endpoint only when a user activates or validates a Pro license key.*
+- **url**:
+```text
+https://zhaoziting733-bot.github.io/tablesnap-pro/
+```
+- **发完后立刻在自己帖子下留的第一条作者评论（HN 最关键的加分项！）**:
+```text
+Hi HN! I built TableSnap Pro because I got tired of web scraper extensions asking for $29/month subscriptions and invasive "<all_urls>" background permissions just to grab a clean spreadsheet from a webpage.
+
+Some technical details if you're curious:
+- Pure Manifest V3, ~37KB zipped, zero external runtime dependencies. Uses only `activeTab` + on-demand `scripting` when you click the toolbar icon.
+- Wrote a standalone pure-JS OpenXML `.xlsx` generator (IEEE CRC32 + ZIP + SpreadsheetML styles, frozen header row, Excel AutoFilter, auto-fitted column widths, numeric cell typing that preserves leading-zero zip/ID strings).
+- Detects HTML `<table>` (handling colspan/rowspan), ARIA `[role="grid"]` (Notion/React/Airtable), and repeating card/list DOM patterns via structural sibling signatures.
+- Includes multi-page pagination append + deduplication, currency-to-number stripping (`$1,299.50` -> `1299.50`), hidden hyperlink column extraction, and Markdown/TSV/CSV/JSON/SQL export.
+
+Source & tests (Node unit tests + Python OOXML schema check): https://github.com/zhaoziting733-bot/tablesnap-pro
+Live browser demo right on the page above, and a $9 one-time lifetime Pro package on Gumroad (no subscriptions): https://zhaozit.gumroad.com/l/tablesnap-pro
+
+Would love any feedback on tricky tables or edge cases!
+```
 
 ---
 
-## 6. 首日免费出海引流文案（直接复制发 4 个高转化阵地）
+## 阵地 2：X (Twitter) 首发帖（附带 `store-assets/promo-1-hero-1280x800.png`）
 
-### ① Hacker News (`Show HN`) / Reddit (`r/SideProject`, `r/chrome_extensions`, `r/excel`)
-- **Title**: `Show HN: I built a 100% local Chrome extension to turn any web table/list into styled Excel (.xlsx) without a subscription`
+```text
+Just shipped TableSnap Pro — a tiny 37KB Chrome extension that turns ANY web table, Notion/ARIA grid, or product list into a formula-ready Excel (.xlsx) file in 1 click.
+
+- 100% local & private (zero cloud uploads)
+- Multi-page append + cross-page dedup
+- Strips $ currency to real Excel numbers
+- Copies Markdown / exports CSV, JSON & SQL
+- $9 one-time lifetime license (zero subscriptions)
+
+Try the live demo: https://zhaoziting733-bot.github.io/tablesnap-pro/
+Get it on Gumroad: https://zhaozit.gumroad.com/l/tablesnap-pro
+```
+
+---
+
+## 阵地 3：Reddit（`r/SideProject`、`r/chrome_extensions`、`r/excel`、`r/dataanalysis`）
+
+- **Title**:
+```text
+I built a 37KB 100% local Chrome extension that turns any web table or repeating list into styled Excel (.xlsx) — no subscription
+```
 - **Body**:
 ```text
-I got tired of web scraper extensions asking for $29/mo subscriptions and broad "<all_urls>" permissions just to export a clean spreadsheet from a webpage.
+Every time I needed to pull a pricing table or directory list into Excel, copy-paste broke the columns and existing scraper extensions wanted $20–$30/month + broad permissions.
 
-So I built TableSnap Pro (Manifest V3, ~37KB total, zero external bloat):
-- Auto-detects HTML tables, ARIA grids (Notion/React), and repeating product/directory card lists
-- Cleans duplicates, strips currency symbols ($1,299.50 -> numeric 1299.50), and extracts hidden URLs locally in your browser
-- Writes real styled OpenXML .xlsx spreadsheets (frozen header, AutoFilter, auto-width, numeric cells) in pure JS with zero cloud uploads
-- Multi-page append button so you can click Next on paginated tables and merge everything cleanly
+So I built TableSnap Pro:
+- Detects HTML tables, ARIA grids (Notion/React), and repeating product/directory lists with live on-page highlighting
+- Cleans whitespace, removes duplicate rows, converts `$1,299.50` -> numeric `1299.50`, and extracts hidden URLs into their own column
+- Multi-page append button to merge paginated lists cleanly
+- Exports real styled `.xlsx` (frozen header, AutoFilter, auto-width, real numbers for SUM/AVERAGE), plus CSV, Markdown, JSON, and SQL
+- 100% local in your browser (minimal `activeTab` permission only)
 
-Free tier covers full detection, cleaning, Markdown/Sheets copy, and CSV up to 50 rows. Pro is a simple $9 one-time lifetime unlock (no recurring subscription).
+Try the interactive demo here: https://zhaoziting733-bot.github.io/tablesnap-pro/
+Lifetime Pro build ($9 one-time, no recurring fee): https://zhaozit.gumroad.com/l/tablesnap-pro
 
-Live interactive demo: [你的 Cloudflare Pages 链接]
-Chrome Web Store: [你的商店链接]
-
-Happy to answer any technical questions about the pure-JS OOXML .xlsx generator or DOM list detector!
+Happy to hear any edge-case websites you want me to test it on!
 ```
 
-### ② X (Twitter) 首发帖
+---
+
+## 阵地 4：中文程序员/独立开发者社区（V2EX「分享创造」 / 即刻 / 小红书）
+
+- **标题**：`写了个 37KB 纯本地 Chrome 插件 TableSnap Pro：网页表格/商品列表一键清洗并导出真 Excel (.xlsx)`
+- **正文**：
 ```text
-Built a tiny 37KB Chrome extension that turns ANY web table, ARIA grid, or product list into a formula-ready Excel (.xlsx) file in 1 click.
+平时抓网页表格、Notion/React 数据表或者商品列表贴进 Excel 经常格式全乱，市面上的采集插件又要月付几十刀还要全站权限。
 
-- 100% local (no cloud uploads, no broad permissions)
-- Multi-page pagination append + auto-dedup
-- Strips $ currency to real Excel numbers
-- Copies Markdown / exports JSON & SQL
-- Free tier + $9 one-time Pro (zero subscriptions)
+干脆自己用纯 JS 撸了个 37KB 零依赖的 MV3 Chrome 插件 TableSnap Pro（完全本地运行，不上传任何网页数据）：
+- 自动识别标准 HTML 表格、ARIA 数据网格、以及电商/目录类重复卡片列表，网页实时绿框高亮
+- 纯 JS 手写 OpenXML 生成真 .xlsx（带冻结表头、AutoFilter 筛选、自动列宽、货币符号转真数值方便直接 SUM）
+- 支持多页翻页追加合并 + 自动去重 + 提取隐藏链接列
+- 同时支持一键复制 Markdown / Google Sheets，或导出 CSV / JSON / SQL
 
-Try the live demo: [你的链接]
+在线可交互 Demo：https://zhaoziting733-bot.github.io/tablesnap-pro/
+GitHub 仓库（含单元测试与 OOXML 校验）：https://github.com/zhaoziting733-bot/tablesnap-pro
+Gumroad 9 美元买断版：https://zhaozit.gumroad.com/l/tablesnap-pro
+
+欢迎大家试用提建议，如果有难抓的网页表格欢迎贴出来我来适配！
 ```
-*(顺手把 `tablesnap-pro` 开源或精选核心模块放到 GitHub，并直接当成你 **Fiverr / Upwork 作品集里的真实上线商业产品**，接外包单单价立刻翻倍！)*
