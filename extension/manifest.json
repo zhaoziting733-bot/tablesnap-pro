@@ -26,6 +26,7 @@
     "storage"
   ],
   "host_permissions": [
+    "https://api.gumroad.com/*",
     "https://*.workers.dev/*"
   ]
 }

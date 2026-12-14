@@ -8,9 +8,13 @@ export const CONFIG = {
   VERSION: "1.0.0",
   FREE_ROW_LIMIT: 50,
   PRICE_LABEL: "$9 one-time",
-  // Live Creem Checkout Link for TableSnap Pro — Lifetime License ($9 one-time)
-  CHECKOUT_URL: "https://www.creem.io/product/prod_px1Ztycwrxfk9BCZ1jOuE",
-  // Replace with your deployed Cloudflare Worker URL (e.g., https://tablesnap-license.YOUR_SUBDOMAIN.workers.dev)
+  // Checkout Link for TableSnap Pro — Lifetime License ($9 one-time)
+  CHECKOUT_URL: "https://zhaozit.gumroad.com/l/tablesnap-pro",
+  // Gumroad public license verification (zero-backend, no secret API key needed)
+  LICENSE_PROVIDER: "gumroad",
+  GUMROAD_PRODUCT_ID: "bT8w3NWlRwmzyN-D_tkyRg==",
+  MAX_LICENSE_USES: 5,
+  // Optional Creem license worker fallback
   LICENSE_API_BASE: "https://tablesnap-license.YOUR_SUBDOMAIN.workers.dev",
   // Re-validate active license against Creem every 7 days
   REVALIDATE_INTERVAL_MS: 7 * 24 * 60 * 60 * 1000,
