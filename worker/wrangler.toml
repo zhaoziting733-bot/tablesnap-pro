@@ -1,0 +1,10 @@
+name = "tablesnap-license-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Set to "true" while testing with creem_test_ API keys, "false" for production
+CREEM_TEST_MODE = "false"
+
+# Run once before deploying:
+#   npx wrangler secret put CREEM_API_KEY

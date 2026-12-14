@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <div class="brand-name">TableSnap <span id="plan-badge" class="badge-free">FREE</span></div>
+          <div id="page-meta" class="brand-sub">Scanning current page…</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-rescan" class="icon-btn" title="Re-scan current page">↻</button>
+        <button id="btn-pro" class="pro-pill">Upgrade Pro</button>
+      </div>
+    </header>
+
+    <section class="selector-row">
+      <div class="selector-label">Detected Sources</div>
+      <div id="source-pills" class="source-pills"></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input id="filter-input" type="text" placeholder="Filter rows by keyword…" />
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input id="opt-clean" type="checkbox" checked /><span>Clean &amp; Trim</span></label>
+        <label class="toggle"><input id="opt-dedup" type="checkbox" checked /><span>Deduplicate</span></label>
+        <label class="toggle"><input id="opt-currency" type="checkbox" /><span>$ → Number</span><em class="mini-pro">PRO</em></label>
+        <label class="toggle"><input id="opt-links" type="checkbox" /><span>Extract URLs</span><em class="mini-pro">PRO</em></label>
+      </div>
+    </section>
+
+    <section class="multipage-bar">
+      <div id="stats-text" class="stats-text">0 rows × 0 cols</div>
+      <div class="multipage-actions">
+        <button id="btn-append" class="ghost-btn" title="Append current table to multi-page collection">+ Append Page <span class="mini-pro">PRO</span></button>
+        <button id="btn-clear-merge" class="ghost-btn hidden" title="Clear accumulated pages">Reset</button>
+      </div>
+    </section>
+
+    <main id="preview-wrap" class="preview-wrap">
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">⊞</div>
+        <div class="empty-title">No tables or repeating lists detected</div>
+        <div class="empty-desc">Open a webpage with a table, product listing, or data grid, then click ↻ to re-scan.</div>
+      </div>
+      <table id="preview-table" class="preview-table hidden"></table>
+    </main>
+
+    <footer class="export-bar">
+      <div class="export-group">
+        <button id="btn-copy-tsv" class="btn-secondary">Copy Excel/Sheets</button>
+        <button id="btn-copy-md" class="btn-secondary">Copy Markdown</button>
+      </div>
+      <div class="export-group">
+        <button id="btn-dl-csv" class="btn-secondary">CSV</button>
+        <button id="btn-dl-json" class="btn-secondary">JSON <span class="mini-pro">PRO</span></button>
+        <button id="btn-dl-sql" class="btn-secondary">SQL <span class="mini-pro">PRO</span></button>
+        <button id="btn-dl-xlsx" class="btn-primary">Export .XLSX <span class="mini-pro-dark">PRO</span></button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Pro / License Activation Modal -->
+    <div id="pro-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <div class="modal-title">Unlock TableSnap Pro</div>
+            <div class="modal-sub">One-time $9 payment · Lifetime updates · 100% local &amp; private</div>
+          </div>
+          <button id="btn-close-modal" class="icon-btn">✕</button>
+        </div>
+
+        <ul class="pro-features">
+          <li>✓ Unlimited rows (free tier exports up to 50 rows)</li>
+          <li>✓ Native styled Excel <strong>.xlsx</strong> export (auto-width &amp; numeric cells)</li>
+          <li>✓ Multi-Page Append &amp; auto-deduplication across paginated lists</li>
+          <li>✓ Extract hidden hyperlinks, strip currency symbols, JSON &amp; SQL export</li>
+        </ul>
+
+        <a id="checkout-link" class="buy-btn" target="_blank" rel="noopener noreferrer">Get Lifetime License — $9</a>
+
+        <div class="divider"><span>Already purchased? Activate your Creem license key</span></div>
+
+        <div class="license-row">
+          <input id="license-input" type="text" placeholder="Paste license key (e.g. CREEM-XXXX-XXXX)" />
+          <button id="btn-activate" class="btn-primary">Activate</button>
+        </div>
+        <div id="license-msg" class="license-msg"></div>
+        <div id="license-active-bar" class="active-bar hidden">
+          <span>✓ Pro License Active</span>
+          <button id="btn-deactivate" class="link-danger">Deactivate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
