@@ -10,6 +10,8 @@ Turn any HTML `<table>`, ARIA data grid (Notion / React / Airtable), or repeatin
 ## Live Links
 - **Website & Interactive Demo:** https://zhaoziting733-bot.github.io/tablesnap-pro/
 - **Download Pro Package & Lifetime License ($9 one-time, zero subscriptions):** https://zhaozit.gumroad.com/l/tablesnap-pro
+- **Companion Python Bundle — ScrapeKit Pro (5 Production Scraping & AI Templates, $19):** https://zhaozit.gumroad.com/l/scrapekit-pro
+- **Full Storefront:** https://zhaozit.gumroad.com/
 - **Privacy Policy:** https://zhaoziting733-bot.github.io/tablesnap-pro/privacy.html
 
 ## Why TableSnap Pro?
